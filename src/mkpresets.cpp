@@ -1,0 +1,11 @@
+// Tool: converts FL files listed in a text file. usage: mkpresets list.txt out.bin max
+#include "import.h"
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+using namespace rack;
+int main(int c, char** v) { std::ifstream l(v[1]); std::ofstream o(v[2], std::ios::binary); int mx = atoi(v[3]), n = 0, files = 0, bad = 0, nan = 0, stand = 0, left = 0; std::string p; std::set<Bytes> seen; std::map<std::string, int> miss; double lo = 1e9, hi = 0;
+    while (std::getline(l, p)) { std::string name; size_t t = p.find('\t'); if (t != std::string::npos) { name = p.substr(t + 1); p = p.substr(0, t); } std::ifstream f(std::filesystem::path(std::u8string(p.begin(), p.end())), std::ios::binary); Bytes b((std::istreambuf_iterator<char>(f)), {}); std::vector<Loaded> L; std::string e; files++; if (!importFL(b, p, L, e)) { bad++; miss[e.substr(0, 70)]++; continue; }
+        for (auto& x : L) { if (x.note.find("Stand") != std::string::npos) stand++; if (x.note.find("Left") != std::string::npos) { left++; if (mx < 1000) continue; } levelMatch(x.model); Model& m = x.model; float a[4096], d[4096]; Engine en(m, 48000); double s = 0, ph = 0; bool ok = true; for (int k = 0; k < 6; k++) { for (int i = 0; i < 4096; i++) { ph += 55 / 48000.; a[i] = d[i] = .5f * std::sin(2 * PI * (float)(ph - std::floor(ph))); } float* io[2] = {a, d}; en.process(io, 4096, Macros{}); for (float q : a) { ok &= std::isfinite(q) && std::fabs(q) <= 1.001f; s += q * q; } } s = std::sqrt(s / 24576); if (!ok) nan++; lo = std::min(lo, s); hi = std::max(hi, s);
+            std::string keep = m.name; m.name = ""; if (!seen.insert(save(m)).second) continue; m.name = name.empty() ? keep : name; if (n >= mx) continue; if (s < .02) { std::cout << "quiet " << keep << " " << s << "\n"; continue; } n++; if (n <= mx && mx < 1000) m.name = name; Bytes z = save(m); uint32_t k = (uint32_t)z.size(); o.write((char*)&k, 4); o.write((char*)z.data(), k); if (mx < 1000) break; } }
+    std::cout << "files " << files << " written " << n << " rejected " << bad << " unstable " << nan << " with stand-ins " << stand << " with left-outs " << left << " level " << lo << ".." << hi << "\n"; for (auto& q : miss) if (q.second > 3) std::cout << "   " << q.second << " x " << q.first << "\n"; }

@@ -1,0 +1,6 @@
+*.txt text
+*.h text eol=lf
+*.cpp text eol=lf
+src/learn.h linguist-generated
+src/trv.h linguist-generated
+src/factory.cpp linguist-generated

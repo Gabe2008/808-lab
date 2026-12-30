@@ -1,0 +1,41 @@
+808 LAB - free distorted 808 effect (Windows 64-bit, VST3)
+
+INSTALL
+1. Close your music program.
+2. Copy the whole "808 Lab.vst3" folder into:  C:\Program Files\Common Files\VST3
+   (Windows will ask for permission.)
+3. FL Studio: Options > Manage plugins > Find installed plugins. Then add "808 Lab" to the 808's mixer track.
+
+USE
+- It starts empty, so it changes nothing until you pick a preset, import one, or add an effect.
+- Click the name at the top to pick a preset. The < and > buttons step through them. 149 are built in, in five libraries: lilskam, xool, 1stopjuggin, 1740 and pretax.
+- import FL preset: pick one or more FL Studio .fst presets. They are converted, loaded, and kept in the preset menu under "imported".
+- load file: opens a .fst, .flp project or .808 just this once. You can also drop files on the window.
+- add file: puts their effects after yours.
+- save: keeps your own preset (.808), top knobs included, in Documents\808 Lab. Any folder of .808 files in there shows up in the preset menu.
+- Each effect is named after the plugin it is remade from, with knobs laid out like the original. Point at anything and the bar at the bottom says what it is.
+- While sound is playing, the screens show it: EQs and filters show the spectrum (blue = coming out, thin line = going in), distortion curves show the wave and where the 808 is hitting the curve.
+- The small arrow on an effect shows its in and out level. They show by themselves when a preset uses them.
+- The knobs and switches in the top bar belong to the preset. Picking another preset puts them back to default, or to what that preset was saved with.
+- A star after the preset name means you changed something since loading or saving it.
+- Drag knobs up and down. Shift = fine. Right-click = a menu to reset it to its default. Double-click = reset straight away. The blue boxes turn effects or rows on and off.
+
+PRESET CREDIT
+The built-in presets were made by @lilskamx, the krash & xool kit makers, @1stopjuggin, the makers of the 1740 (Perc40 Inspired) kit and @prodpretax. They are converted copies of their kit presets.
+
+GOOD TO KNOW
+- Nobody needs any other plugin. Every effect inside is its own remake, not the original plugin and not made or approved by its maker, so a loaded preset is an approximation, not an exact copy.
+- A preset plays at the loudness its maker set, so some are loud. Turn the output knob down if you need to.
+- The "supported plugins" button shows every effect it can read, which ones were checked against the real thing, and which never were.
+- A yellow warning sign on a preset means it uses an effect that was never checked against the real one, or one that had to be left out. The bar at the bottom says which.
+- It loads effect presets, not instrument presets (Serum, Analog Lab and so on).
+
+"808goodizer" (top knob, starts at 0) makes the 808 hit harder and easier to hear on small speakers like a phone, without extra boom. It keeps the deep lows about where they were, adds and lifts the part phones can play, then holds the peaks down.
+"808clearizer" (the knob next to it, starts at 0) makes the 808 fuller, rounder and clearer: more body, smooth low overtones and clear mids, without squashing it or adding grain.
+"808sharpener" (next to that, starts at 0) makes the high end sharper and clearer, takes out a little mud, and gives every hit a punchier start. You can use any of the three together.
+
+"restart on hit" (off by default) restarts chorus, flanger and phaser movement on every note, so each hit sounds the same. Leave it off to behave like the original effects.
+
+This used to be called "808 Rack". It is the same plugin with a new name.
+
+The Maximus copy looks slightly ahead like the original does, so it adds about 2 ms of delay. FL Studio lines that up for you.
