@@ -248,5 +248,5 @@ public:
 IPlugView* PLUGIN_API Rack808::createView(FIDString n) { return n && !std::strcmp(n, ViewType::kEditor) ? new View(this) : nullptr; }
 static const FUID ID(0x8A3F1C52, 0x5D0E4B77, 0x9E1C6B2F, 0x808ACC01);
 BEGIN_FACTORY_DEF("808 Lab", "", "")
-DEF_CLASS2(INLINE_UID_FROM_FUID(ID), PClassInfo::kManyInstances, kVstAudioEffectClass, "808 Lab", 0, "Fx|Distortion", "1.7.1", kVstVersionString, Rack808::create)
+DEF_CLASS2(INLINE_UID_FROM_FUID(ID), PClassInfo::kManyInstances, kVstAudioEffectClass, "808 Lab", 0, "Fx|Distortion", "1.7.2", kVstVersionString, Rack808::create)
 END_FACTORY
