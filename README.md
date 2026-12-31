@@ -1,6 +1,6 @@
 # 808 Lab
 
-A free distorted-808 effect for FL Studio and other music programs (Windows 64-bit, VST3). One plugin holds remakes of the effects people chain on their 808s, and it can load FL Studio effect presets.
+A free distorted-808 effect for FL Studio and other music programs (Windows 64-bit, VST3). One plugin holds the kinds of effects people chain on their 808s, and it can load FL Studio effect presets.
 
 ![808 Lab](screenshot.png)
 
@@ -25,7 +25,7 @@ More detail is in [READ ME.txt](READ%20ME.txt).
 
 The built-in presets are converted copies of kit presets made by @lilskamx, the krash & xool kit makers, @1stopjuggin, the makers of the 1740 (Perc40 Inspired) kit and @prodpretax. They belong to their makers.
 
-Every effect is its own remake. None of the original plugins or their code are included, and their makers did not make or approve this. Plugin names are only used to say what an effect is modelled on.
+Every effect is its own remake. None of the original plugins or their code are included, and their makers did not make or approve this. Effects have plain names. Real plugin names are only used to say which presets 808 Lab can read, and they belong to their owners.
 
 ## Build
 

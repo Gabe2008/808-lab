@@ -13,7 +13,7 @@ USE
 - load file: opens a .fst, .flp project or .808 just this once. You can also drop files on the window.
 - add file: puts their effects after yours.
 - save: keeps your own preset (.808), top knobs included, in Documents\808 Lab. Any folder of .808 files in there shows up in the preset menu.
-- Each effect is named after the plugin it is remade from, with knobs laid out like the original. Point at anything and the bar at the bottom says what it is.
+- Effects have plain names (Parametric EQ, Wave Shaper, Multi Filter). Real plugin names only appear on the "supported plugins" page and in preset notes, to say which presets it can read. Point at anything and the bar at the bottom says what it is.
 - While sound is playing, the screens show it: EQs and filters show the spectrum (blue = coming out, thin line = going in), distortion curves show the wave and where the 808 is hitting the curve.
 - The small arrow on an effect shows its in and out level. They show by themselves when a preset uses them.
 - The knobs and switches in the top bar belong to the preset. Picking another preset puts them back to default, or to what that preset was saved with.
@@ -38,4 +38,4 @@ GOOD TO KNOW
 
 This used to be called "808 Rack". It is the same plugin with a new name.
 
-The Maximus copy looks slightly ahead like the original does, so it adds about 2 ms of delay. FL Studio lines that up for you.
+The Multiband Maximizer looks slightly ahead like the original does, so it adds about 2 ms of delay. FL Studio lines that up for you.
